@@ -6,7 +6,7 @@ from homeassistant.config_entries import SOURCE_BLUETOOTH
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
-from custom_components.jbl_charge5.const import DOMAIN, SERVICE_UUID
+from custom_components.jbl_portable.const import DOMAIN, SERVICE_UUID
 
 SERVICE_INFO = BluetoothServiceInfoBleak(
     name="JBL Charge 5",
@@ -41,7 +41,7 @@ async def test_bluetooth_discovery_flow(hass: HomeAssistant, mock_bluetooth):
     assert result["type"] is FlowResultType.FORM
     assert result["step_id"] == "confirm"
 
-    with patch("custom_components.jbl_charge5.async_setup_entry", return_value=True):
+    with patch("custom_components.jbl_portable.async_setup_entry", return_value=True):
         result2 = await hass.config_entries.flow.async_configure(result["flow_id"], {})
 
     assert result2["type"] is FlowResultType.CREATE_ENTRY

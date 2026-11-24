@@ -1,4 +1,4 @@
-"""The JBL Charge 5 integration."""
+"""The JBL Portable integration (Charge 5, Flip 6, Flip 4)."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: JblConfigEntry) -> bool:
     address = entry.unique_id
     assert address is not None
 
-    coordinator = JblCharge5Coordinator(hass, address)
+    coordinator = JblCharge5Coordinator(hass, address, entry.title)
     try:
         await coordinator.async_config_entry_first_refresh()
     except ConfigEntryNotReady:

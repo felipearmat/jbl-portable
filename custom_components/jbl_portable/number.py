@@ -20,6 +20,8 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up one number per EQ band."""
+    if entry.runtime_data.legacy:
+        return  # Flip 4: no EQ/feedback/sound commands verified
     async_add_entities(JblEqBand(entry.runtime_data, band) for band in BANDS)
 
 

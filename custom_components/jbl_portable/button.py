@@ -18,6 +18,8 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up the play-sound button."""
+    if entry.runtime_data.legacy:
+        return  # Flip 4: no EQ/feedback/sound commands verified
     async_add_entities([JblPlaySoundButton(entry.runtime_data)])
 
 

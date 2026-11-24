@@ -19,7 +19,7 @@ from pytest_homeassistant_custom_component.common import (
     mock_restore_cache_with_extra_data,
 )
 
-from custom_components.jbl_charge5.const import DOMAIN
+from custom_components.jbl_portable.const import DOMAIN
 
 ADDRESS = "10:28:74:A4:8D:E7"
 
@@ -39,7 +39,7 @@ async def _setup_with_device_off(hass: HomeAssistant) -> MockConfigEntry:
     entry = MockConfigEntry(domain=DOMAIN, unique_id=ADDRESS, title="JBL Charge 5")
     entry.add_to_hass(hass)
     with patch(
-        "custom_components.jbl_charge5.coordinator.bluetooth."
+        "custom_components.jbl_portable.coordinator.bluetooth."
         "async_ble_device_from_address",
         return_value=None,
     ):

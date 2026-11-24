@@ -44,8 +44,8 @@ class JblCharge5Entity(RestoreEntity, CoordinatorEntity[JblCharge5Coordinator]):
             connections={(CONNECTION_BLUETOOTH, address)},
             identifiers={(DOMAIN, address)},
             manufacturer="JBL",
-            model=(info.name if info and info.name else "Charge 5"),
-            name=(info.name if info and info.name else "JBL Charge 5"),
+            model=(info.name if info and info.name else "JBL Portable"),
+            name=(info.name if info and info.name else "JBL"),
         )
         self._restored_available = False
 

@@ -66,16 +66,35 @@ class SpeakerInfo:
     raw: dict[int, str] = field(default_factory=dict)
 
 
-def _token_value(payload: bytes) -> tuple[int, bytes] | None:
-    """Payload is `00 <token> [len] <value>`. Return (token, value) or None."""
+# Value sizes of the fixed-length tokens; 0xC1 (name) is length-prefixed.
+TOKEN_SIZES = {0x42: 2, 0x43: 1, 0x44: 1, 0x45: 1, 0x46: 1, 0x47: 1, 0x48: 6, 0x4A: 2}
+
+
+def _token_values(payload: bytes) -> list[tuple[int, bytes]]:
+    """Payload is `00 {<token> [len] <value>}*`.
+
+    Charge 5 / Flip 6 send one token per frame; the Flip 4 sends all of them in a
+    single frame, so walk the payload with the known sizes. An unknown token ends
+    the walk and keeps the rest as its value (the old one-token-per-frame behaviour).
+    """
     if len(payload) < 3 or payload[0] != 0x00:
-        return None
-    token = payload[1]
-    if token == Token.DEVICE_NAME:
-        # length-prefixed: 00 C1 <len> <bytes>
-        length = payload[2]
-        return token, payload[3 : 3 + length]
-    return token, payload[2:]
+        return []
+    out: list[tuple[int, bytes]] = []
+    i = 1
+    while i < len(payload):
+        token = payload[i]
+        if token == Token.DEVICE_NAME and i + 1 < len(payload):
+            length = payload[i + 1]
+            out.append((token, payload[i + 2 : i + 2 + length]))
+            i += 2 + length
+        elif token in TOKEN_SIZES:
+            size = TOKEN_SIZES[token]
+            out.append((token, payload[i + 1 : i + 1 + size]))
+            i += 1 + size
+        else:
+            out.append((token, payload[i + 1 :]))
+            break
+    return out
 
 
 def _int8(b: int) -> int:
@@ -89,10 +108,11 @@ def _bcd(b: int) -> str:
 
 
 def _parse_token(info: SpeakerInfo, payload: bytes) -> None:
-    parsed = _token_value(payload)
-    if parsed is None:
-        return
-    token, value = parsed
+    for token, value in _token_values(payload):
+        _parse_one(info, token, value)
+
+
+def _parse_one(info: SpeakerInfo, token: int, value: bytes) -> None:
     info.raw[token] = value.hex()
     if not value:
         return

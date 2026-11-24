@@ -1,5 +1,5 @@
-from jbl_charge5.protocol import PacketType, decode_frame
-from jbl_charge5.tokens import extract_battery
+from jbl_portable.protocol import PacketType, decode_frame
+from jbl_portable.tokens import extract_battery
 
 
 def test_real_charge5_battery_capture():

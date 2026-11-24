@@ -1,6 +1,6 @@
 import pytest
 
-from jbl_charge5.protocol import Frame, PacketType, decode_frame, encode_frame
+from jbl_portable.protocol import Frame, PacketType, decode_frame, encode_frame
 
 
 def test_encode_no_payload_omits_length_byte():

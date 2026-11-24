@@ -1,5 +1,5 @@
-from custom_components.jbl_charge5.parser import SpeakerInfo, parse_speaker_info
-from custom_components.jbl_charge5.protocol import decode_frame
+from custom_components.jbl_portable.parser import SpeakerInfo, parse_speaker_info
+from custom_components.jbl_portable.protocol import decode_frame
 
 # Real burst captured from a JBL Charge 5 on 2026-05-31 (battery was 100%).
 REAL_FRAMES_HEX = [
@@ -46,7 +46,7 @@ def test_parse_ignores_non_speaker_info_frames():
 
 # --- Opcodes mapped from the JBL Portable APK (v6.9.33), captured live 2026-10-24.
 
-from custom_components.jbl_charge5.protocol import reassemble  # noqa: E402
+from custom_components.jbl_portable.protocol import reassemble  # noqa: E402
 
 LIVE_CHUNKS_HEX = [
     "aa1203004450",  # battery 80, not charging

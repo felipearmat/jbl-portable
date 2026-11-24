@@ -13,7 +13,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .bt import BLE_LOCKS, async_read_speaker_info
-from .const import DOMAIN, SCAN_INTERVAL_SECONDS
+from .const import DOMAIN, SCAN_INTERVAL_SECONDS, is_legacy
 from .parser import SpeakerInfo
 
 _LOGGER = logging.getLogger(__name__)
@@ -22,7 +22,7 @@ _LOGGER = logging.getLogger(__name__)
 class JblCharge5Coordinator(DataUpdateCoordinator[SpeakerInfo]):
     """Connect on an interval, read Speaker-Info, expose it to entities."""
 
-    def __init__(self, hass: HomeAssistant, address: str) -> None:
+    def __init__(self, hass: HomeAssistant, address: str, title: str | None = None) -> None:
         super().__init__(
             hass,
             _LOGGER,
@@ -31,6 +31,7 @@ class JblCharge5Coordinator(DataUpdateCoordinator[SpeakerInfo]):
         )
         self.address = address
         self.device_online = False
+        self.legacy = is_legacy(title)
 
     async def _async_update_data(self) -> SpeakerInfo:
         device = bluetooth.async_ble_device_from_address(
@@ -53,7 +54,7 @@ class JblCharge5Coordinator(DataUpdateCoordinator[SpeakerInfo]):
         )
         try:
             try:
-                info = await async_read_speaker_info(client)
+                info = await async_read_speaker_info(client, legacy=self.legacy)
             except BleakError as err:
                 # Usually a stale GATT cache ("characteristic not found"); drop
                 # it so the next poll rediscovers services.

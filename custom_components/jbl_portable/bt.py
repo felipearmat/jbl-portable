@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 from collections import defaultdict
 
 from .const import NOTIFY_CHAR_UUID, WRITE_CHAR_UUID
 from .parser import SpeakerInfo, parse_speaker_info
 from .protocol import PacketType, encode_frame, reassemble
+
+_LOGGER = logging.getLogger(__name__)
 
 # Read-only requests sent on every poll (all answered by a Charge 5, see
 # docs/PROTOCOL.md). Never add the analytics *clear* (AA 01 02 82 00) the app
@@ -20,6 +23,9 @@ POLL_REQUESTS = (
     encode_frame(PacketType.ANALYTICS_REQUEST),
 )
 
+# Flip 4 (CSR): only Speaker-Info, and it ignores writes without response (seen live).
+POLL_REQUESTS_LEGACY = (encode_frame(PacketType.SPEAKER_INFO_REQUEST),)
+
 # The speaker takes one BLE connection at a time: a command fired while a poll
 # holds the link was silently lost (seen live), so polls and commands queue here.
 BLE_LOCKS: defaultdict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
@@ -31,7 +37,7 @@ COLLECT_SECONDS = 1.5
 
 
 async def async_read_speaker_info(
-    client, collect_seconds: float = COLLECT_SECONDS
+    client, collect_seconds: float = COLLECT_SECONDS, legacy: bool = False
 ) -> SpeakerInfo:
     """Send the poll requests and parse every notification that came back.
 
@@ -43,13 +49,14 @@ async def async_read_speaker_info(
         NOTIFY_CHAR_UUID, lambda _h, data: chunks.append(bytes(data))
     )
     try:
-        for frame in POLL_REQUESTS:
-            await client.write_gatt_char(WRITE_CHAR_UUID, frame, response=False)
+        for frame in POLL_REQUESTS_LEGACY if legacy else POLL_REQUESTS:
+            await client.write_gatt_char(WRITE_CHAR_UUID, frame, response=legacy)
             await asyncio.sleep(REQUEST_GAP_SECONDS)
         await asyncio.sleep(collect_seconds)
     finally:
         await client.stop_notify(NOTIFY_CHAR_UUID)
 
+    _LOGGER.debug("raw notifications: %s", " | ".join(c.hex() for c in chunks))
     return parse_speaker_info(reassemble(chunks))
 
 

@@ -1,4 +1,4 @@
-"""Config flow for the JBL Charge 5 integration."""
+"""Config flow for the JBL Portable integration."""
 
 from __future__ import annotations
 
@@ -13,11 +13,11 @@ from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 
 from .const import DOMAIN
 
-_NAME_MATCH = "charge 5"
+_NAME_MATCH = "jbl"  # any JBL speaker name (Charge 5, Flip 6, Flip 4)
 
 
 class JblCharge5ConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Handle a config flow for JBL Charge 5."""
+    """Handle a config flow for JBL Portable speakers."""
 
     VERSION = 1
 

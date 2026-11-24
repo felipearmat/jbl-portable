@@ -7,10 +7,10 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.jbl_charge5.const import DOMAIN
-from custom_components.jbl_charge5.coordinator import JblCharge5Coordinator
-from custom_components.jbl_charge5.entity import JblCharge5Entity
-from custom_components.jbl_charge5.parser import SpeakerInfo
+from custom_components.jbl_portable.const import DOMAIN
+from custom_components.jbl_portable.coordinator import JblCharge5Coordinator
+from custom_components.jbl_portable.entity import JblCharge5Entity
+from custom_components.jbl_portable.parser import SpeakerInfo
 
 ADDRESS = "10:28:74:A4:8D:E7"
 
@@ -32,7 +32,7 @@ async def test_keeps_last_known_data_when_device_goes_none(hass: HomeAssistant):
     coordinator.data = cached
 
     with patch(
-        "custom_components.jbl_charge5.coordinator.bluetooth."
+        "custom_components.jbl_portable.coordinator.bluetooth."
         "async_ble_device_from_address",
         return_value=None,
     ):
@@ -60,7 +60,7 @@ async def test_setup_completes_when_speaker_offline(hass: HomeAssistant):
     entry.add_to_hass(hass)
 
     with patch(
-        "custom_components.jbl_charge5.coordinator.bluetooth."
+        "custom_components.jbl_portable.coordinator.bluetooth."
         "async_ble_device_from_address",
         return_value=None,
     ):
@@ -92,16 +92,16 @@ async def test_connectivity_flips_off_when_speaker_drops_but_data_persists(
     # 1. Successful first refresh: cache populated, device_online True.
     with (
         patch(
-            "custom_components.jbl_charge5.coordinator.bluetooth."
+            "custom_components.jbl_portable.coordinator.bluetooth."
             "async_ble_device_from_address",
             return_value=MagicMock(),
         ),
         patch(
-            "custom_components.jbl_charge5.coordinator.establish_connection",
+            "custom_components.jbl_portable.coordinator.establish_connection",
             new=AsyncMock(return_value=AsyncMock()),
         ),
         patch(
-            "custom_components.jbl_charge5.coordinator.async_read_speaker_info",
+            "custom_components.jbl_portable.coordinator.async_read_speaker_info",
             new=AsyncMock(return_value=info),
         ),
     ):
@@ -118,7 +118,7 @@ async def test_connectivity_flips_off_when_speaker_drops_but_data_persists(
 
     # 2. The speaker drops out of range (device is None) with cache present.
     with patch(
-        "custom_components.jbl_charge5.coordinator.bluetooth."
+        "custom_components.jbl_portable.coordinator.bluetooth."
         "async_ble_device_from_address",
         return_value=None,
     ):

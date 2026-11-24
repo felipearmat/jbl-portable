@@ -2,8 +2,8 @@ import asyncio
 
 import pytest
 
-from custom_components.jbl_charge5 import const
-from custom_components.jbl_charge5.bt import async_read_speaker_info
+from custom_components.jbl_portable import const
+from custom_components.jbl_portable.bt import async_read_speaker_info
 
 REAL_FRAMES_HEX = [
     "aa1203004464",  # battery 100
@@ -59,7 +59,7 @@ async def test_send_command_serializes_and_waits_for_ack(monkeypatch):
     import bleak_retry_connector
     from homeassistant.components import bluetooth
 
-    from custom_components.jbl_charge5.bt import async_send_command
+    from custom_components.jbl_portable.bt import async_send_command
 
     open_links, max_open, writes = 0, 0, []
 
@@ -98,7 +98,7 @@ async def test_send_command_retries_once_on_gatt_error(monkeypatch):
     from bleak.exc import BleakError
     from homeassistant.components import bluetooth
 
-    from custom_components.jbl_charge5.bt import async_send_command
+    from custom_components.jbl_portable.bt import async_send_command
 
     attempts = []
 

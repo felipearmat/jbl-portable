@@ -1,4 +1,4 @@
-from custom_components.jbl_charge5.commands import (
+from custom_components.jbl_portable.commands import (
     CHANNEL_LEFT,
     CHANNEL_MONO,
     CHANNEL_RIGHT,
@@ -33,7 +33,7 @@ def test_set_feedback_tones():
 
 
 def test_set_eq_custom_and_signature():
-    from custom_components.jbl_charge5.commands import set_eq_custom, set_eq_signature
+    from custom_components.jbl_portable.commands import set_eq_custom, set_eq_signature
 
     assert set_eq_custom(1, 0, -2).hex() == "aa6e08c1030101020003fe"
     assert set_eq_signature().hex() == "aa6e020100"

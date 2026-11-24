@@ -13,7 +13,7 @@
     },
     "abort": {
       "already_configured": "Dispositivo já configurado",
-      "no_devices_found": "Nenhuma JBL Charge 5 encontrada por perto"
+      "no_devices_found": "Nenhuma caixa JBL encontrada por perto"
     }
   },
   "entity": {

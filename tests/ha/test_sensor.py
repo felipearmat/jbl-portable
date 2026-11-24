@@ -5,8 +5,8 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.jbl_charge5.const import DOMAIN
-from custom_components.jbl_charge5.parser import SpeakerInfo
+from custom_components.jbl_portable.const import DOMAIN
+from custom_components.jbl_portable.parser import SpeakerInfo
 
 ADDRESS = "10:28:74:A4:8D:E7"
 
@@ -26,16 +26,16 @@ async def _setup(hass: HomeAssistant, info: SpeakerInfo):
     entry.add_to_hass(hass)
     with (
         patch(
-            "custom_components.jbl_charge5.coordinator.bluetooth."
+            "custom_components.jbl_portable.coordinator.bluetooth."
             "async_ble_device_from_address",
             return_value=MagicMock(),
         ),
         patch(
-            "custom_components.jbl_charge5.coordinator.establish_connection",
+            "custom_components.jbl_portable.coordinator.establish_connection",
             new=AsyncMock(return_value=AsyncMock()),
         ),
         patch(
-            "custom_components.jbl_charge5.coordinator.async_read_speaker_info",
+            "custom_components.jbl_portable.coordinator.async_read_speaker_info",
             new=AsyncMock(return_value=info),
         ),
     ):

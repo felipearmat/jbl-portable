@@ -94,7 +94,10 @@ async def async_setup_entry(
 ) -> None:
     """Set up the JBL Charge 5 sensors."""
     coordinator = entry.runtime_data
-    async_add_entities(JblSensor(coordinator, d) for d in SENSORS)
+    keep = ("battery", "audio_source", "model", "mac") if coordinator.legacy else None
+    async_add_entities(
+        JblSensor(coordinator, d) for d in SENSORS if keep is None or d.key in keep
+    )
 
 
 class JblSensor(JblCharge5Entity, RestoreSensor):

@@ -28,6 +28,8 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up the audio-channel select."""
+    if entry.runtime_data.legacy:
+        return  # Flip 4: no EQ/channel commands verified
     async_add_entities(
         [
             JblAudioChannelSelect(entry.runtime_data),
