@@ -13,8 +13,8 @@ GATT service `65786365-6c70-6f69-6e74-2e636f6d0000`, `0xAA` frames).
 | Model | Status | Notes |
 |---|---|---|
 | JBL Charge 5 | tested by the original project | full feature set (EQ, feedback tones, channel, play sound, counters) |
-| JBL Flip 6 | tested | battery, charging, source, model, MAC, counters |
-| JBL Flip 4 | tested | battery, charging, source, model, MAC only; needs acknowledged writes and sends all info in one frame |
+| JBL Flip 6 | tested | battery, charging (validated: 60 → 100 % while charging, in 1 h 30), source, model, MAC, counters |
+| JBL Flip 4 | tested | battery, charging, source, model, MAC only; needs acknowledged writes and sends all info in one frame. Battery value may stay at 100 % for hours off the charger; not validated |
 | Other JBL speakers | **untested** | any speaker whose name starts with `JBL` or that advertises the service above is offered in the setup; it may or may not answer |
 
 Only these three models were tested. Other JBL models are offered for setup but may behave differently;
