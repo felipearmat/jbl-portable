@@ -22,7 +22,9 @@ _LOGGER = logging.getLogger(__name__)
 class JblCharge5Coordinator(DataUpdateCoordinator[SpeakerInfo]):
     """Connect on an interval, read Speaker-Info, expose it to entities."""
 
-    def __init__(self, hass: HomeAssistant, address: str, title: str | None = None) -> None:
+    def __init__(
+        self, hass: HomeAssistant, address: str, title: str | None = None
+    ) -> None:
         super().__init__(
             hass,
             _LOGGER,

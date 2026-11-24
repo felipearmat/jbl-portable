@@ -55,7 +55,7 @@ async def test_battery_sensor_restores_last_value_after_restart(hass: HomeAssist
         hass,
         (
             (
-                State("sensor.jbl_charge_5_battery", "77"),
+                State("sensor.jbl_battery", "77"),
                 {"native_value": 77, "native_unit_of_measurement": "%"},
             ),
         ),
@@ -63,7 +63,7 @@ async def test_battery_sensor_restores_last_value_after_restart(hass: HomeAssist
 
     await _setup_with_device_off(hass)
 
-    battery = hass.states.get("sensor.jbl_charge_5_battery")
+    battery = hass.states.get("sensor.jbl_battery")
     assert battery is not None
     assert battery.state == "77"
 
@@ -74,11 +74,11 @@ async def test_model_and_mac_sensors_restore_after_restart(hass: HomeAssistant):
         hass,
         (
             (
-                State("sensor.jbl_charge_5_model", "0x0221"),
+                State("sensor.jbl_model", "0x0221"),
                 {"native_value": "0x0221", "native_unit_of_measurement": None},
             ),
             (
-                State("sensor.jbl_charge_5_mac_address", "10:28:74:a4:8d:e7"),
+                State("sensor.jbl_mac_address", "10:28:74:a4:8d:e7"),
                 {
                     "native_value": "10:28:74:a4:8d:e7",
                     "native_unit_of_measurement": None,
@@ -89,40 +89,40 @@ async def test_model_and_mac_sensors_restore_after_restart(hass: HomeAssistant):
 
     await _setup_with_device_off(hass)
 
-    assert hass.states.get("sensor.jbl_charge_5_model").state == "0x0221"
-    mac_sensor = hass.states.get("sensor.jbl_charge_5_mac_address")
+    assert hass.states.get("sensor.jbl_model").state == "0x0221"
+    mac_sensor = hass.states.get("sensor.jbl_mac_address")
     assert mac_sensor.state == "10:28:74:a4:8d:e7"
 
 
 async def test_in_use_binary_sensor_restores_after_restart(hass: HomeAssistant):
     """The 'source connected' binary sensor restores its last on/off."""
-    mock_restore_cache(hass, [State("binary_sensor.jbl_charge_5_in_use", "on")])
+    mock_restore_cache(hass, [State("binary_sensor.jbl_in_use", "on")])
 
     await _setup_with_device_off(hass)
 
-    in_use = hass.states.get("binary_sensor.jbl_charge_5_in_use")
+    in_use = hass.states.get("binary_sensor.jbl_in_use")
     assert in_use is not None
     assert in_use.state == "on"
 
 
 async def test_audio_channel_select_restores_after_restart(hass: HomeAssistant):
     """The PartyBoost channel select restores its last chosen option."""
-    mock_restore_cache(hass, [State("select.jbl_charge_5_audio_channel", "left")])
+    mock_restore_cache(hass, [State("select.jbl_audio_channel", "left")])
 
     await _setup_with_device_off(hass)
 
-    select_state = hass.states.get("select.jbl_charge_5_audio_channel")
+    select_state = hass.states.get("select.jbl_audio_channel")
     assert select_state is not None
     assert select_state.state == "left"
 
 
 async def test_feedback_tone_switch_restores_after_restart(hass: HomeAssistant):
     """The optimistic feedback-tones switch restores its last commanded state."""
-    mock_restore_cache(hass, [State("switch.jbl_charge_5_feedback_tones", "on")])
+    mock_restore_cache(hass, [State("switch.jbl_feedback_tones", "on")])
 
     await _setup_with_device_off(hass)
 
-    switch_state = hass.states.get("switch.jbl_charge_5_feedback_tones")
+    switch_state = hass.states.get("switch.jbl_feedback_tones")
     assert switch_state is not None
     assert switch_state.state == "on"
 
@@ -131,22 +131,22 @@ async def test_play_sound_button_stays_available_after_restart(hass: HomeAssista
     """The button has no cached value, but must not go unavailable forever."""
     mock_restore_cache(
         hass,
-        [State("button.jbl_charge_5_play_sound", "2024-01-01T00:00:00+00:00")],
+        [State("button.jbl_play_sound", "2024-01-01T00:00:00+00:00")],
     )
 
     await _setup_with_device_off(hass)
 
-    button_state = hass.states.get("button.jbl_charge_5_play_sound")
+    button_state = hass.states.get("button.jbl_play_sound")
     assert button_state is not None
     assert button_state.state != "unavailable"
 
 
 async def test_connectivity_never_restores_a_stale_on(hass: HomeAssistant):
     """Connectivity must report the honest, live state, never a restored 'on'."""
-    mock_restore_cache(hass, [State("binary_sensor.jbl_charge_5_connectivity", "on")])
+    mock_restore_cache(hass, [State("binary_sensor.jbl_connectivity", "on")])
 
     await _setup_with_device_off(hass)
 
-    connectivity = hass.states.get("binary_sensor.jbl_charge_5_connectivity")
+    connectivity = hass.states.get("binary_sensor.jbl_connectivity")
     assert connectivity is not None
     assert connectivity.state == "off"

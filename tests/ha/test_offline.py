@@ -70,7 +70,7 @@ async def test_setup_completes_when_speaker_offline(hass: HomeAssistant):
     assert entry.state is ConfigEntryState.LOADED
 
     # The connectivity sensor honestly reports offline.
-    connectivity = hass.states.get("binary_sensor.jbl_charge_5_connectivity")
+    connectivity = hass.states.get("binary_sensor.jbl_connectivity")
     assert connectivity is not None
     assert connectivity.state == "off"
 
