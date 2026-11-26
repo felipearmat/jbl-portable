@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import fields
 from datetime import timedelta
 
@@ -13,8 +14,6 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .bt import BLE_LOCKS, async_read_speaker_info
-import time
-
 from .const import DOMAIN, SCAN_INTERVAL_SECONDS, STALE_AFTER_SECONDS, is_legacy
 from .parser import SpeakerInfo
 
@@ -41,7 +40,7 @@ class JblCharge5Coordinator(DataUpdateCoordinator[SpeakerInfo]):
 
     @property
     def stale(self) -> bool:
-        """No real answer for STALE_AFTER_SECONDS (counting from setup when there was none yet)."""
+        """No real answer for STALE_AFTER_SECONDS (from setup if none yet)."""
         ref = self.last_ok if self.last_ok is not None else self.started
         return time.monotonic() - ref > STALE_AFTER_SECONDS
 

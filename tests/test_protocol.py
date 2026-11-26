@@ -1,5 +1,4 @@
 import pytest
-
 from jbl_portable.protocol import Frame, PacketType, decode_frame, encode_frame
 
 
