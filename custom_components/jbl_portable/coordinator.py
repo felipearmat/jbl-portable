@@ -13,7 +13,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .bt import BLE_LOCKS, async_read_speaker_info
-from .const import DOMAIN, SCAN_INTERVAL_SECONDS, is_legacy
+import time
+
+from .const import DOMAIN, SCAN_INTERVAL_SECONDS, STALE_AFTER_SECONDS, is_legacy
 from .parser import SpeakerInfo
 
 _LOGGER = logging.getLogger(__name__)
@@ -34,6 +36,14 @@ class JblCharge5Coordinator(DataUpdateCoordinator[SpeakerInfo]):
         self.address = address
         self.device_online = False
         self.legacy = is_legacy(title)
+        self.started = time.monotonic()
+        self.last_ok: float | None = None  # monotonic time of the last real answer
+
+    @property
+    def stale(self) -> bool:
+        """No real answer for STALE_AFTER_SECONDS (counting from setup when there was none yet)."""
+        ref = self.last_ok if self.last_ok is not None else self.started
+        return time.monotonic() - ref > STALE_AFTER_SECONDS
 
     async def _async_update_data(self) -> SpeakerInfo:
         device = bluetooth.async_ble_device_from_address(
@@ -63,6 +73,7 @@ class JblCharge5Coordinator(DataUpdateCoordinator[SpeakerInfo]):
                 await client.clear_cache()
                 raise UpdateFailed(f"JBL {self.address}: {err}") from err
             self.device_online = True
+            self.last_ok = time.monotonic()
             if self.data is not None:
                 # A reply lost in this poll keeps its last-known value.
                 for f in fields(info):

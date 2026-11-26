@@ -60,5 +60,8 @@ class JblCharge5Entity(RestoreEntity, CoordinatorEntity[JblCharge5Coordinator]):
 
     @property
     def available(self) -> bool:
-        """Stay available (showing last-known state) once we have ever had data."""
+        """Stay available (showing last-known state) once we have ever had data,
+        but not when the speaker has not answered for STALE_AFTER_SECONDS."""
+        if self.coordinator.stale:
+            return False
         return self.coordinator.data is not None or self._restored_available

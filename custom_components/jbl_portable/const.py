@@ -6,6 +6,10 @@ DOMAIN = "jbl_portable"
 # connection next to the A2DP audio stream of the satellite phone acting as proxy.
 SCAN_INTERVAL_SECONDS = 600
 
+# A value not refreshed for this long is shown as unavailable instead of the old reading
+# (a far-away speaker may be missed by the proxy for hours; seen live on a Flip 4).
+STALE_AFTER_SECONDS = 3 * 3600
+
 # Model ids (token 0x42) seen live.
 MODEL_FLIP_4 = 0x1ED1
 MODEL_FLIP_6 = 0x204F

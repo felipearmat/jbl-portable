@@ -14,7 +14,7 @@ GATT service `65786365-6c70-6f69-6e74-2e636f6d0000`, `0xAA` frames).
 |---|---|---|
 | JBL Charge 5 | tested by the original project | full feature set (EQ, feedback tones, channel, play sound, counters) |
 | JBL Flip 6 | tested | battery, charging (validated: 60 → 100 % while charging, in 1 h 30), source, model, MAC, counters |
-| JBL Flip 4 | tested | battery, charging, source, model, MAC only; needs acknowledged writes and sends all info in one frame. Battery value may stay at 100 % for hours off the charger; not validated |
+| JBL Flip 4 | tested | battery, charging, source, model, MAC only; needs acknowledged writes and sends all info in one frame. Battery validated against the LEDs (70 % = 4 of 5). It answers slowly and is easily out of range of a proxy; old values are now hidden after 3 h without an answer |
 | Other JBL speakers | **untested** | any speaker whose name starts with `JBL` or that advertises the service above is offered in the setup; it may or may not answer |
 
 Only these three models were tested. Other JBL models are offered for setup but may behave differently;
@@ -23,6 +23,7 @@ newer generations may use a different protocol. Reports are welcome.
 Notes from testing:
 - The battery level (token `0x44`, bit 7 = charging) can jump while the speaker charges on a weak or shared
   charger; on a dedicated charger it rises steadily.
+- A reading not refreshed for 3 hours is shown as unavailable instead of the last value.
 - Each poll is a short BLE connection. The default interval is 10 minutes, to stay light next to an A2DP audio
   stream on the same phone/proxy.
 
